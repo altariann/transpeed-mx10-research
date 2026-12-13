@@ -38,7 +38,7 @@ Build the binary with `dtc -I dts -O dtb -o rk3528-mx10.dtb rk3528-mx10.dts`. A 
 ## Playback tuning that helped
 
 - Output at 1280×720@60 instead of 1080p/1440p (less scaling work).
-- CPU governor `performance` (2.0 GHz); temperature settled at 66–69 °C under continuous playback.
+- CPU governor `performance` (2.0 GHz); temperature settled at 66-69 °C under continuous playback.
 - Chrome flags: `--ignore-gpu-blocklist --use-gl=angle --use-angle=gles --enable-gpu-rasterization`.
 - The *enhanced-h264ify* extension on YouTube (forces H.264 instead of VP9/AV1).
 - XFCE compositor on with `vblank_mode=glx` to remove tearing.

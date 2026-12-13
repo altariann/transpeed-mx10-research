@@ -1,17 +1,17 @@
-# Transpeed 8K MX10 (RK3528) – Forensic Report
+# Transpeed 8K MX10 (RK3528): Forensic Report
 
-**Author:** altariann · **Examined:** 13–14 November 2026 · **Version:** 1.0 (December 2026)
+**Author:** altariann · **Examined:** 13-14 November 2026 · **Version:** 1.0 (December 2026)
 
 > This report comes from a home user's examination of their own device. Raw evidence (partition images, malware binaries, device records) is not published; SHA-256 hashes for verification are in [`../ioc/`](../ioc/). Findings describe this single unit; other batches of the same model may ship different firmware.
 
 ## Executive summary
 
-The box shipped from the factory with two backdoors linked to the BADBOX 2.0 command-and-control infrastructure. Between 2024 and 2025 they downloaded and installed at least six separate payloads. One of them was a bandwidth-sharing program (GagaNode) that opens the home Internet connection to third parties; it ran for about 17 hours in total over four days in October–November 2024.
+The box shipped from the factory with two backdoors linked to the BADBOX 2.0 command-and-control infrastructure. Between 2024 and 2025 they downloaded and installed at least six separate payloads. One of them was a bandwidth-sharing program (GagaNode) that opens the home Internet connection to third parties; it ran for about 17 hours in total over four days in October-November 2024.
 
 - **Shipped from the factory:** `ttyunos.sh` (downloads and runs a remote script as root whenever the network comes up) and a fake "Superuser" app (downloads and loads remote code modules). None of the 3,646 files on the system partition changed after the 11 November 2023 factory build, so these components are part of the firmware, not a later infection.
 - **Proven impact:** GagaNode registered and ran as a node. Other payloads installed: the pirate IPTV apps UniTV and YouCine, a repackaged Netflix TV build, a remote-management and tunnelling agent called `polkitu`, and version 20.0 of the fake Superuser.
-- **State at examination:** No proxy activity in the last 90 days (August–November 2026); root traffic was zero. The C2 servers were not delivering payloads, but the mechanisms were still armed and would work again if the servers came back.
-- **Unknowns:** There is no traffic record for November 2024 – August 2026. No trace of `polkitu` running was found, but that it never ran cannot be proven. There is no evidence of credential theft.
+- **State at examination:** No proxy activity in the last 90 days (August-November 2026); root traffic was zero. The C2 servers were not delivering payloads, but the mechanisms were still armed and would work again if the servers came back.
+- **Unknowns:** There is no traffic record for November 2024 to August 2026. No trace of `polkitu` running was found, but that it never ran cannot be proven. There is no evidence of credential theft.
 - **Outcome:** The backdoors were removed and the device hardened ([`../scripts/`](../scripts/)). Permissive SELinux, the `userdebug` build and the March 2023 security patch remain after cleanup.
 
 ## Device and method
@@ -85,14 +85,14 @@ After each successful install the backdoor drops a marker file into root-owned `
 | --- | --- | --- | --- | --- |
 | 2025-03-16 | `polkitu_android_1` | Remote management and tunnelling agent (below) | `osg.uota.xyz:8080` | On disk; no trace of it running |
 | 2025-03-16 | Superuser 20.0 | The loader from Finding 2 | `osg.uota.xyz:8080` | Installed, runs on every boot |
-| 2025-03-08 | `com.htc.htcsettings` | Unknown; script no longer present | — | Not installed |
-| 2025-02-21 | `com.goodsdk.superuser` removed | Earlier loader version cleaned up | — | Not installed |
+| 2025-03-08 | `com.htc.htcsettings` | Unknown; script no longer present | n/a | Not installed |
+| 2025-02-21 | `com.goodsdk.superuser` removed | Earlier loader version cleaned up | n/a | Not installed |
 | 2025-01-22 | UniTV (`com.unitvnet.tvod`) | Pirate IPTV, channel `PR-JM-UVnet`; code packed | `app.unitvnet.cloud` | Installed |
 | 2025-01-22 | YouCine (`com.world.youcinetv`) | Pirate IPTV, channel `JM-PR`; code packed | `app.do1lhgdc.com` | Installed |
 | 2024-12-22 | Katniss (Google voice search) | Installed over the system copy | `osg.uota.xyz:8080` | Later replaced by a Play Store update |
-| 2024-10-20 | Netflix TV (`com.netflix.ninja` 2.0) | Re-signed Netflix; public AOSP *media* test key | — | Installed; no added code found in the Java layer |
-| 2024-10-20 | GagaNode | Bandwidth-sharing node (below) | — | On disk; last ran 2024-11-24 |
-| 2024-08-01 | Netflix (`com.netflix.mediaclient` 6.26.1) | Identical to the factory copy, Netflix-signed | — | Installed |
+| 2024-10-20 | Netflix TV (`com.netflix.ninja` 2.0) | Re-signed Netflix; public AOSP *media* test key | n/a | Installed; no added code found in the Java layer |
+| 2024-10-20 | GagaNode | Bandwidth-sharing node (below) | n/a | On disk; last ran 2024-11-24 |
+| 2024-08-01 | Netflix (`com.netflix.mediaclient` 6.26.1) | Identical to the factory copy, Netflix-signed | n/a | Installed |
 
 **GagaNode.** A Go program (`/data/gaganode/gaganode`) and an `agent.sh` that checks and restarts it every 30 seconds were installed. Its config holds the operator account's token and the server `gtxvdqvuweqs.com:5060` (values in [`../ioc/`](../ioc/)). According to its logs it ran on 20 October and 6, 10 and 24 November 2024 for about 17 hours in total and registered with "node started successfully". In between it logged "ip-overlap" and "network speed or environment is bad" errors. The endpoint `18.167.51.106:9090` was used. How many GB were relayed is unknown; no traffic record from that period survives.
 
@@ -130,7 +130,7 @@ The evidence shows the backdoors were added when the firmware was built: Android
 | Hardware maker (ODM) | Shenzhen Tian Xing Chuang Zhan Electronic Co., Ltd (TXCZ) | Ethernet MAC prefix `cc:f3:05` is registered to this company ([maclookup](https://maclookup.app/macaddress/ccf305)); `txcz.product.*` properties on the box; "TXCZ" appears in the FBI's BADBOX 2.0 affected-model list ([list](https://digitpatrox.com/badbox-2-0-android-malware-infects-millions-of-consumer-devices/)) | High (as to who made the board) |
 | Firmware integrator | A software supplier using the code "JM"; signer `yinwb@on-best.com` | `sys.jm.*`, `JMFactory`, `JmApps`, `jm107`, `jm.ttyunos.com`, `JM-PR`; `ttyun.sh` shows the same backend also serves Amlogic T950S boxes, Allwinner projectors and the Oranth (Tanix) app | Medium: company name unknown |
 | Shared code base | Zhuhai Gecen | Code in `services.jar` that launches the `com.gecen.nature` app | Low: code reuse only |
-| Retail brand | Transpeed | No website or firmware support | — |
+| Retail brand | Transpeed | No website or firmware support | n/a |
 | C2 and monetisation | BADBOX 2.0 operators | `ttyunos.com` and `dc16888888.com` on HUMAN's list; HUMAN names four groups: SalesTracker, MoYu, Lemon, LongTV | High for infrastructure; which group is unclear |
 
 **Revenue models** (from code on the box):
@@ -152,7 +152,7 @@ Wi-Fi did not work on this box, and the first question was whether that was rela
 
 - The firmware's device tree declares an `rtl8822cs` (Realtek) chip; the board carries an **SP6330** (AP6330/BCM4330-compatible clone). Android tries the AIC8800 and Broadcom (`bcmdhd.ko`) drivers in turn; with no card found on the SDIO bus, `wlan0` is never created.
 - The properties `txcz.product.wifi.connect=1` and `txcz.product.wifi.level=70` show Wi-Fi passed the factory test, and the owner reports it worked at around 50 Mbps when new.
-- In live tests the module did not answer on SDIO at any clock (400–100 kHz) or pin setting (GPIO 106/108). Under Linux (Armbian from SD) it was scanned from 400 kHz down to 187.5 kHz with the same result. On other users' units of the same model the module works under Linux.
+- In live tests the module did not answer on SDIO at any clock (400-100 kHz) or pin setting (GPIO 106/108). Under Linux (Armbian from SD) it was scanned from 400 kHz down to 187.5 kHz with the same result. On other users' units of the same model the module works under Linux.
 
 **Conclusion: the Wi-Fi module on this unit has a hardware fault** (module, solder joints or power circuit). The firmware has no USB Wi-Fi drivers; the practical fix is Ethernet.
 
@@ -163,14 +163,14 @@ The backdoor became active in August 2024, installed its last payloads in March 
 | Date | Event | Evidence |
 | --- | --- | --- |
 | 2026-11-13 | Examination. `jm.ttyunos.com` returned an empty file; `dcsdkos.dc16888888.com` timed out | 0-byte `/data/install-recovery.sh`, logcat |
-| 2026-08 – 2026-11 | No proxy traffic; only ordinary streaming app use | Android traffic history (90 days) |
+| 2026-08 to 2026-11 | No proxy traffic; only ordinary streaming app use | Android traffic history (90 days) |
 | 2025-03-16 | Superuser 20.0 and polkitu installed; box marked "active" | Marker files, `persist.sys.jm.active.date=20250316` |
 | 2025-03-08 | `com.htc.htcsettings` installed | Marker file |
 | 2025-02-21 | Earlier loader `com.goodsdk.superuser` removed | Marker file |
 | 2025-01-22 | UniTV and YouCine installed | Marker files, `packages.xml` |
 | 2025-01-13 | Box registered in the device count | `persist.sys.jm.count=20250113` |
 | 2024-12-22 | Katniss replaced | Marker file |
-| 2024-10-20 – 2024-11-24 | GagaNode ran as a node for ~17 hours over four days | GagaNode log |
+| 2024-10-20 to 2024-11-24 | GagaNode ran as a node for ~17 hours over four days | GagaNode log |
 | 2024-10-20 | GagaNode and Netflix TV (ninja) installed | Marker files, `packages.xml` |
 | 2024-08-10 | First remote scripts written under `/data/local/shell` | File timestamps |
 | 2024-08-01 | First payloads installed: `com.master.gaganode`, Netflix; `system` mounted writable, no file changed | Marker files, ext4 "last mounted" time |
@@ -179,18 +179,18 @@ The backdoor became active in August 2024, installed its last payloads in March 
 
 ## Impact assessment
 
-The most serious proven impact is that the home Internet connection was enrolled in a third party's bandwidth network for about 17 hours in October–November 2024. There is no evidence of data theft, but one period is not visible.
+The most serious proven impact is that the home Internet connection was enrolled in a third party's bandwidth network for about 17 hours in October-November 2024. There is no evidence of data theft, but one period is not visible.
 
 | Question | Answer | Basis |
 | --- | --- | --- |
 | Did the backdoors operate? | **Yes.** At least 11 remote install or uninstall operations | Marker files, package history, MD5-checked scripts |
 | Was the connection opened to others? | **Yes, limited.** GagaNode was registered as a node for ~17 h over 4 days; volume unknown | GagaNode log |
-| Proxy activity in the last 3 months? | **No.** Root traffic zero | Traffic history, Aug–Nov 2026 |
-| Did polkitu run? | **No trace.** No working directories or process; no traffic record for Mar 2025 – Aug 2026 | `/data` listing, `ps` |
+| Proxy activity in the last 3 months? | **No.** Root traffic zero | Traffic history, Aug-Nov 2026 |
+| Did polkitu run? | **No trace.** No working directories or process; no traffic record for Mar 2025 to Aug 2026 | `/data` listing, `ps` |
 | Did the Superuser second stage run? | **No trace on disk.** Server delivered nothing in the last 3 months; earlier unknown | Empty preferences, traffic history |
 | Were account passwords stolen? | **No evidence, cannot be excluded.** Sessions were open on a device that could run root code | General risk |
 | Were other home devices attacked? | **No evidence.** polkitu can tunnel and run SOCKS5 but no trace of it running | polkitu strings |
-| Was the box dangerous before cleanup? | **Yes.** Mechanisms were armed; if the servers returned, or someone took over the domain names, the box could be used again | Findings 1–3 |
+| Was the box dangerous before cleanup? | **Yes.** Mechanisms were armed; if the servers returned, or someone took over the domain names, the box could be used again | Findings 1-3 |
 
 ## Cleanup and hardening
 
@@ -219,12 +219,12 @@ The same device boots Armbian (Hinlink H28K image, vendor 6.1 kernel) from the S
 
 ## References
 
-- [HUMAN Security – BADBOX 2.0 and C2 list](https://www.humansecurity.com/learn/blog/satori-threat-intelligence-disruption-badbox-2-0/)
-- [AlienVault OTX – ttyunos.com](https://otx.alienvault.com/indicator/domain/ttyunos.com)
-- [Cyber Security News – Uhale photo frames and dcsdkos.dc16888888.com](https://cybersecuritynews.com/android-photo-frames-app-downloads-malware/)
-- [Quokka – Uhale Digital Picture Frame Security Assessment](https://go.quokka.io/hubfs/App-Intel/Technical_Uhale-Digital-Picture-Frame-Security-Assessment.pdf)
-- [VirusTotal – Superuser 20.0](https://www.virustotal.com/gui/file/d318fb8e6a4c51b0046ca9f7d963b75d8197978d395ad8d19d5ae9e49f257efb)
+- [HUMAN Security: BADBOX 2.0 and C2 list](https://www.humansecurity.com/learn/blog/satori-threat-intelligence-disruption-badbox-2-0/)
+- [AlienVault OTX: ttyunos.com](https://otx.alienvault.com/indicator/domain/ttyunos.com)
+- [Cyber Security News: Uhale photo frames and dcsdkos.dc16888888.com](https://cybersecuritynews.com/android-photo-frames-app-downloads-malware/)
+- [Quokka: Uhale Digital Picture Frame Security Assessment](https://go.quokka.io/hubfs/App-Intel/Technical_Uhale-Digital-Picture-Frame-Security-Assessment.pdf)
+- [VirusTotal: Superuser 20.0](https://www.virustotal.com/gui/file/d318fb8e6a4c51b0046ca9f7d963b75d8197978d395ad8d19d5ae9e49f257efb)
 - [AOSP public signing keys](https://github.com/aosp-mirror/platform_build/tree/main/target/product/security)
-- [Armbian forum – Transpeed 8K MX10 RK3528 firmware](https://forum.armbian.com/topic/39600-efforts-to-develop-firmware-for-transpeed-8k-ultra-hd-mx10-rk3528-box/)
-- [Kaspersky – TV boxes and botnets](https://www.kaspersky.com/blog/android-tv-botnet/55799/)
-- [Krebs on Security – GagaNode tag](https://krebsonsecurity.com/tag/gaganode/)
+- [Armbian forum: Transpeed 8K MX10 RK3528 firmware](https://forum.armbian.com/topic/39600-efforts-to-develop-firmware-for-transpeed-8k-ultra-hd-mx10-rk3528-box/)
+- [Kaspersky: TV boxes and botnets](https://www.kaspersky.com/blog/android-tv-botnet/55799/)
+- [Krebs on Security: GagaNode tag](https://krebsonsecurity.com/tag/gaganode/)

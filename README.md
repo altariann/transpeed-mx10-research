@@ -1,6 +1,6 @@
 # Transpeed 8K MX10 (RK3528): BADBOX 2.0 backdoors in the factory firmware
 
-A forensic analysis of a **Transpeed 8K MX10** Android TV box that shipped with root-level backdoors built into its firmware, connected to the **BADBOX 2.0** botnet infrastructure. Over 2024–2025 the box was remotely loaded with a residential-proxy node, a botnet management agent and pirate IPTV apps, with no action from its owner.
+A forensic analysis of a **Transpeed 8K MX10** Android TV box that shipped with root-level backdoors built into its firmware, connected to the **BADBOX 2.0** botnet infrastructure. Over 2024-2025 the box was remotely loaded with a residential-proxy node, a botnet management agent and pirate IPTV apps, with no action from its owner.
 
 This repository contains the full report, indicators of compromise, scripts to check and clean an affected box, and a working way to run Linux on it instead.
 
@@ -51,13 +51,13 @@ Two independent channels, both present from the factory build (11 November 2023)
 | Nov 2023 | Firmware built with both backdoors |
 | Jul 2024 | Box set up in the home |
 | Aug 2024 | First remote payloads installed |
-| Oct–Nov 2024 | **GagaNode proxy node ran ~17 hours**, renting out the home connection |
+| Oct-Nov 2024 | **GagaNode proxy node ran ~17 hours**, renting out the home connection |
 | Jan 2025 | Pirate IPTV apps (UniTV, YouCine) pushed with affiliate channel codes |
 | Mar 2025 | `polkitu` botnet agent and an updated loader installed; box marked "active" |
 | Mar 2025 → | C2 quiet; mechanisms stay armed |
 | Nov 2026 | Examined, cleaned and hardened |
 
-No evidence of credential theft was found, but there is no traffic record for November 2024 – August 2026, so it cannot be excluded. Full details, evidence and confidence levels are in the [report](report/report.md).
+No evidence of credential theft was found, but there is no traffic record for November 2024 to August 2026, so it cannot be excluded. Full details, evidence and confidence levels are in the [report](report/report.md).
 
 ## Platform weaknesses (even after cleanup)
 
@@ -103,7 +103,7 @@ bash scripts/04_harden.sh <box-ip>       # DNS filtering, disable ADB, etc.
 
 Read [`scripts/README.md`](scripts/README.md) first. The cleanup modifies the system partition; it refuses to run without a verified backup and on other models.
 
-**Or run Linux instead** — the box boots Armbian from an SD card without touching Android. Ethernet, HDMI, USB, audio and Widevine playback in Chrome work. See [`armbian/`](armbian/).
+**Or run Linux instead.** The box boots Armbian from an SD card without touching Android. Ethernet, HDMI, USB, audio and Widevine playback in Chrome work. See [`armbian/`](armbian/).
 
 ## Repository layout
 
@@ -128,10 +128,10 @@ Live acquisition over root ADB with the box cut off from the Internet; SHA-256-v
 
 ## Related research
 
-- [HUMAN Security – BADBOX 2.0](https://www.humansecurity.com/learn/blog/satori-threat-intelligence-disruption-badbox-2-0/)
-- [Quokka – Uhale Digital Picture Frame assessment](https://go.quokka.io/hubfs/App-Intel/Technical_Uhale-Digital-Picture-Frame-Security-Assessment.pdf) (same loader SDK)
-- [Armbian forum – Transpeed 8K MX10 RK3528](https://forum.armbian.com/topic/39600-efforts-to-develop-firmware-for-transpeed-8k-ultra-hd-mx10-rk3528-box/)
-- [Krebs on Security – GagaNode](https://krebsonsecurity.com/tag/gaganode/)
+- [HUMAN Security: BADBOX 2.0](https://www.humansecurity.com/learn/blog/satori-threat-intelligence-disruption-badbox-2-0/)
+- [Quokka: Uhale Digital Picture Frame assessment](https://go.quokka.io/hubfs/App-Intel/Technical_Uhale-Digital-Picture-Frame-Security-Assessment.pdf) (same loader SDK)
+- [Armbian forum: Transpeed 8K MX10 RK3528](https://forum.armbian.com/topic/39600-efforts-to-develop-firmware-for-transpeed-8k-ultra-hd-mx10-rk3528-box/)
+- [Krebs on Security: GagaNode](https://krebsonsecurity.com/tag/gaganode/)
 
 ## Contributing
 

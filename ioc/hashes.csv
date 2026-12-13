@@ -1,0 +1,18 @@
+sha256,size_bytes,description
+d318fb8e6a4c51b0046ca9f7d963b75d8197978d395ad8d19d5ae9e49f257efb,3274613,com.koushikdutta.superuser 20.0 (fake Superuser loader; /data/app copy)
+aece83d67e4ea8a595108ea16d8e22d1fa7d63cd06939f527628d273d2022405,64158,/system/app/Superuser/Superuser.apk 2.0 (factory copy)
+57d692a5e3ed1bb697ad7cc31703b723fb94278c29758e81a9c9e973b71db5c2,3371502,/system/app/JmApps/JmApps.apk (com.master.apps; same signer)
+d829f47f19a5be1b901ab5b060b902afaafcce5ca7f9c0d384ac3c944f596459,10421463,/system/app/JMFactory/JMFactory.apk (com.fb; factory test app opened by hidden key codes)
+2fcc1e9178e108558880610f164bd7c46e21ba1807b11fc66fef5d39bd8f1a44,271,/system/bin/ttyunos.sh (root downloader)
+199b926bfbd3d9e42dea07bdea5c1dc3f7c9e3c2ed2129b993c82afabcf89cb7,2240847,service-connectivity.jar (modified ConnectivityService; sets sys.jm.ttyunos=1)
+de2585c42d4cf86367b7bb89b7c3b346eae552bb5f0322fdc39f8907794dc2c5,17675806,services.jar (modified PhoneWindowManager; hidden key codes)
+a7d1932e81db130ee074092fa092cb49517318c2cc4dffdc09feeee99143cf74,4939,/system/bin/preinstall.sh (enables network ADB on first boot)
+e031c13676cc43ae1300a4c6b021a990bc14e13ce3c2e9720a5f0ea5adae6277,9076905,/data/gaganode/gaganode (GagaNode node binary)
+9e9ac48b7c1a1df2c1a7effc3babc473a6e3dba4e312ef006a8c2b4a01064280,4631879,/data/local/gaganode.tar.bz2
+a88599cb3850ebf26802deca0e6ddf7f37d8cd8ff648fc77fb8d1c57ec4d7ae9,328,/data/gaganode/agent.sh (respawn loop)
+4294081dd0000295546bad816c70ea1569fe6777591ee5838dfbdafe2ee9fb34,11170532,/data/local/polkitu_android_1 (UPX-packed Go agent; ehang.io/nps)
+25c28601f9d224d7823827d80a803aa677a86996d2999fe4982f8487d77d41c7,5381,/data/local/shell/install.sh
+77486748ba9818c01009942d64d17097141dcf35688735e803c47049d89126f4,3212,/data/local/shell/ttyun.sh
+2cb5bba7db335831300698d883d29a74b4459179119cdaf2c372c8a68c48b4e4,1474,/data/local/shell/pushlocal.sh
+2d1240b8aba87805430c2fa60dcb849231088f69695569ccfc6b89d6a487b07c,349,/data/local/shell/uninstall.sh
+b60af8fd8960c3bab11cd21096a3e9eba70d028f107478bd1d8e3abffeb66354,172,/data/local/shell/wblist.sh

@@ -1,0 +1,12 @@
+indicator,port,role,first_seen_on_device,notes
+jm.ttyunos.com,80,root script downloader (ttyunos.sh),2024-08,BADBOX 2.0 C2 list (HUMAN); plain HTTP
+ttyunos.com,,parent domain,,BADBOX 2.0 C2 list (HUMAN)
+dcsdkos.dc16888888.com,443,fake Superuser SDK registration (/sdkbin),,BADBOX 2.0 C2 list (HUMAN); same SDK seen in Uhale photo frames (Quokka)
+b.dcsdkos.dc16888888.com,443,fake Superuser SDK reporting (/reportcompbin),,
+dc16888888.com,,parent domain,,BADBOX 2.0 C2 list (HUMAN)
+osg.uota.xyz,8080,payload repository (/api/getObject/v1),2024-12,"served Superuser 20.0; polkitu; Katniss"
+box.polkitu.com,,polkitu agent C2,2025-03,strings in UPX-packed binary
+remote.polkitu.com,22002,polkitu tunnel server,2025-03,strings in UPX-packed binary
+gtxvdqvuweqs.com,5060,GagaNode server,2024-10,from GagaNode default.toml
+app.unitvnet.cloud,80,UniTV (pirate IPTV) distribution,2025-01,URL /app/uvnet_PR-JM-UVnet.apk
+app.do1lhgdc.com,80,YouCine (pirate IPTV) distribution,2025-01,URL /app/cinetv_JM-PR.apk

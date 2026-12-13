@@ -1,0 +1,23 @@
+# Never commit raw evidence: firmware images, malware, personal device data
+*.img
+*.img.xz
+*.apk
+*.jar
+*.tar
+*.tar.bz2
+*.bin
+mx10_evidence/
+mx10_dump/
+partitions/
+volatile/
+data/
+data2/
+data3/
+extra/
+*_log.txt
+# Personal boot animation builds
+bootanimation/out/
+bootanimation.zip
+# OS / editor
+.DS_Store
+__pycache__/

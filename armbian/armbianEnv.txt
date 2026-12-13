@@ -1,0 +1,8 @@
+verbosity=1
+bootlogo=false
+console=both
+overlay_prefix=rk3528
+fdtfile=rockchip/rk3528-mx10.dtb
+rootdev=UUID=<your-rootfs-uuid>
+rootfstype=ext4
+extraargs=rootwait rootdelay=5 video=HDMI-A-1:1920x1080@60e

@@ -1,0 +1,13 @@
+# Transpeed MX10 / BADBOX 2.0 related hosts observed on one device (Nov 2026)
+# Use in a router, Pi-hole, AdGuard Home or /etc/hosts.
+0.0.0.0 jm.ttyunos.com
+0.0.0.0 ttyunos.com
+0.0.0.0 dcsdkos.dc16888888.com
+0.0.0.0 b.dcsdkos.dc16888888.com
+0.0.0.0 dc16888888.com
+0.0.0.0 osg.uota.xyz
+0.0.0.0 box.polkitu.com
+0.0.0.0 remote.polkitu.com
+0.0.0.0 gtxvdqvuweqs.com
+0.0.0.0 app.unitvnet.cloud
+0.0.0.0 app.do1lhgdc.com

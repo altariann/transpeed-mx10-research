@@ -1,0 +1,9 @@
+indicator,port,role,asn_or_host,notes
+85.17.155.52,,fake Superuser connection attempts,Leaseweb NL,observed in netstat 2026-11-13
+85.17.155.53,,fake Superuser connection attempts,Leaseweb NL,
+85.17.70.16,,fake Superuser connection attempts,Leaseweb NL,
+85.17.70.38,,fake Superuser connection attempts,Leaseweb NL,
+46.165.199.7,,jm.ttyunos.com / dcsdkos resolution,Leaseweb DE,AlienVault OTX passive DNS
+46.165.199.9,,jm.ttyunos.com / dcsdkos resolution,Leaseweb DE,observed in netstat 2026-11-13
+18.167.51.106,9090,GagaNode endpoint,AWS,GagaNode log 2024-10-20
+47.245.90.36,,address embedded in polkitu,,strings in binary
